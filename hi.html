@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRI SAI RANGANATHAN ENGNEERING COLLEGE -  Symposium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        :root {
+            --primary-color: #8b2429;
+            --secondary-color: #e63946;
+            --accent-color: #457b9d;
+            --light-color: #f1faee;
+            --dark-color: #1d3557;
+            --text-color: #333;
+        }
+        body {
+            overflow-x: hidden;
+            background-color: #f8f9fa;
+            color: var(--text-color);
+        }
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease-out;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader {
+            position: relative;
+            width: 150px;
+            height: 150px;
+        }
+        .loader-circle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1.5s infinite linear;
+        }
+        .loader-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 2px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.3; }
+        }
+        /* Header and Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        header.scrolled {
+            padding: 10px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .logo1{
+            height: 100px;
+        }
+        .logo2{
+            height: 650px;
+        }
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--secondary-color);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin: 0 15px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: var(--dark-color);
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+        }
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float-up 15s infinite linear;
+        }
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #d62828;
+        }
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        /* Symposium Section */
+        .symposium {
+            padding: 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .symposium-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .symposium-date {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+            animation: scalePulse 2s infinite;
+        }
+        @keyframes scalePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .symposium-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .symposium-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .event-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .event-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .event-header {
+            padding: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            position: relative;
+        }
+        .event-time {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        .event-title {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+        .event-speaker {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        .event-body {
+            padding: 20px;
+        }
+        .event-description {
+            color: #555;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .event-location {
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .event-location i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+        .event-footer {
+            padding: 0 20px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .event-category {
+            display: inline-block;
+            background-color: var(--light-color);
+            color: var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .event-register {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .event-register:hover {
+            background-color: #d62828;
+        }
+        /* Notification Animation */
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                background-color: rgba(255, 255, 255, 0.95);
+                flex-direction: column;
+                padding: 20px 0;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 10px 0;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .symposium-title {
+                font-size: 2rem;
+            }
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader">
+            <div class="loader-circle"></div>
+            <div class="loader-text">LOADING...</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <div class="logo">
+                <img src="collegelogo (1).png" class="logo1">
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#symposium">Symposium</a></li>
+                <li><a href="https://www.google.com/maps/dir//XQVP%2BFV5,+REC+Kalvi+Nagar,+Thondamuthur+Zakirnaickenpalayam+Village,+Viraliyur+Post,+Via,+Thondamuthur,+Tamil+Nadu+641109/@10.9936285,76.7048373,12z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3ba860e379ab02fd:0x219a15bc44d1b4fc!2m2!1d76.7872392!2d10.9936396?entry=ttu&g_ep=EgoyMDI1MDgxMC4wIKXMDSoASAFQAw%3D%3D">location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="particles"></div>
+        <div class="hero-content">
+            <h1>NATIONAL LEVEL TECHNICAL SYMPOSIUM</h1>
+            <p>Join us for a day of innovation, discovery, and academic excellence featuring groundbreaking research from our students and faculty.</p>
+            <div class="cta-buttons">
+                <a href="#symposium" class="btn btn-primary">View Events</a>
+                <a href="https://docs.google.com/forms/u/0/d/e/1FAIpQLScXJG7_ZvBxm1uJZrS3syXzuzY1LJwej83P9CFZsNdDMHKd5g/formResponse" class="btn btn-secondary">Register Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Symposium Section -->
+    <section class="symposium" id="symposium">
+        <div class="symposium-header">
+            <div class="symposium-date">
+                <i class="far fa-calendar-alt"></i> 19.September. 2025
+            </div>
+            <h2 class="symposium-title"> SRI SAI RANGANATHAN ENGNEERING COLLEGE</h2>
+            <p class="symposium-subtitle">Explore 18 events across various disciplines at our National Level Technical Symposium, featuring our brightest minds and innovative projects.</p>
+        </div>
+                        <!-- contact section-->
+                  <section class="symposim" id="symposim"></section>
+            <div class="event-card">
+                <div class="event-header">
+                </div>
+                <div class="event-body">
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                           <div class="event-header"></div>
+                                           <img src="cv28.jpg" class="logo2">
+                             
+                <div class="event-footer">
+               
+                </div>
+            </div>
+                <!-- contact section-->
+                  <section class="symposim" id="symposim"></section>
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">GENERAL RULES:</h3>
+                </div>
+                <div class="event-body">
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                           <div class="event-header"></div>
+                      <h20 class="event-title">Participants should confirm their participation on or before ( 18.09.2025 )through google form registration.</h20>   <div class="event-header"></div>
+                    </div>
+                    <div>* Participation certificate will be given to all the participants. </div>
+                    <div>* The participant should be in formal dress.  </div>
+                    <div>* The participants have to produce their college IDs. 
+                    <div>* A student can participate in any events. </div>
+                    <div>* Teams for all events should report at the registration desk at 08:45 am to 10:30 am on the day of the event. </div>
+                    <div>* All Events must be starts @ 11:00 am </div>
+                    <div>* No restriction in the number of participants from a college. </div>
+                    <div>* Participants should bring their own materials for their respective competitions. </div>
+                    <div>* Only participants & staff-in-charge will be allowed inside the campus. </div>
+                    <div>* Judges decision shall be treated as final and binding to all. </div>
+                    <div>* Any improper unruly behavior or violation of college’s rules will result in disqualification of teams and Individual </div>
+                    <div>* Spot registration is permitted for special cases. </div>
+                    <div>* Management is not responsible for the loss or damage to any personal belongings. </div>
+                   <div>* Entry fees 100/- (per Head) </div>
+                              </div>
+                <div class="event-footer">
+               
+                </div>
+            </div>
+
+        <div class="events-grid">
+            <!-- Event 1 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">PROJECT PRESENTATION</h>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div>*Any domain of your choice.</div>
+<div> * Common to all department </div> 
+<div>* Maximum of 4 members per team.</div>
+<div> * The paper should contain abstract, whole paper content, e-mail id and mobile number of at least one of the authors. </div>
+<div> * The paper has to be mailed to-(projectsymp@gmail.com)</div>
+ <div>* On spot registration is entertained only for the selected candidates.</div>
+<div> * The maximum allowed time for presentation is 10-12 minutes followed by 3minute queries </div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">PAPER PRESENTATION</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"> <div>* Any domain of your choice.</div> 
+<div>* Common to all department </div>
+<div>* Maximum of 2 members per team.</div> 
+<div>* The paper should contain abstract, whole paper content, e-mail id and mobile number of at least one of the 
+authors.</div> 
+<div>* The paper has to be mailed to -(paperpresentsymp2k25@gmail.com)</div> 
+<div>* On spot registration is entertained only for the selected candidates.</div> 
+
+<div>* The maximum allowed time for presentation is 5-7 minutes followed by 3minute queries</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">SHORT FILM </h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+<div>* A short film typically runs from 5-7minutes </div>
+<div>* The film must  contain original work </div>
+<div>* Competitions have thier own themes </div>
+<div>* Film are required to be at least in HD format</div> 
+<div>* Proper audio mixing and sound level </div>
+<div>* Poor audio quality can lead to dis qualification</div> 
+<div>* Political mocking should be avoided.</div> </p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">PHOTOGRAPHY</h>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div></div>
+                    <div>* Theme will be given on  spot. </div>
+                <div>* Participant must carry their own camera </div>
+            <div>* The photograph that is submitted should be captured within the campus with time limit 30 minutes. </div>
+        <div>* No edits and no filters. </div>
+    <div>* Participants must submit soft copy of the photograph in proper .jpg format (or).img format </div>
+    <div>* Send the content to this Email-(photographysymp2k25@gmail.com)</div>
+</p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">N0N-Tech</span>
+                </div>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">LOGO CREATION</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+<div> * Can participate be a team of 2 members or Individual</div> 
+ <div>* Theme will be given on spot </div>
+ <div>* The logo must be original and credible</div> 
+ <div>*  The logo need to be designed on JETA</div>
+<div>Time limit:30-45min.</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 6 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title"> DANCE </h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div>* Individual or group performance</div>
+                    <div>* 3-5 members per team.</div>
+                <div>* Time duration: 5 minutes.</div>
+            <div>* The music should be submitted prior to the event during registration.</div>
+        <div>* Audio track must be in MP3 format in pen drive. </div>
+        <div>* Participants can use their own properties for their performance. </div>
+        <div>* The team should remove their properties immediately after their performance.</div>
+    </p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 7 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title"> CIRCUIT DEBUGGING</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div> * Participants must design/debug the given circuit using TinkerCAD online platform only.</div>
+                    <div> * Both hardware circuit diagram and simulation output must be shown for validation.</div>
+                <div> * Circuits will be provided with missing/incorrect connections which participants should identify and correct.</div>
+            <div> * Time limit: 30–45 minutes (depending on complexity).</div>
+        <div> * Internet access is permitted only for TinkerCAD usage (no external circuit references).</div>
+        <div> * Decision of judges will be final.</div>
+        <div> * Bonus points for completing the task early with correct explanation.</div>
+        <div>* By using (TinkerCAD)</div>
+    </p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 8 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">SINGING</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"> <div>* Solo/dual performance.</div>
+                    <div> * Time allotted for each performance is 2-4 minutes. </div>
+                <div>* Participant should bring karaoke.</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 9 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">FREE FIRE</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div>* Hacking game is not allowed</div>
+                    <div>* No PC is allowed </div>
+                <div>* No loud out is allowed</div>
+               <div>* Four participants must be a team</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 10 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">JAM ( Just  A Minute )</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+                    <div>*  minute per speaker</div>
+                    <div>* Topics on spot .</div>
+                     <div>* No Hesitation (no long pauses/fillers)</div>
+                      <div>* No Repetition (avoid repeating words/ideas)</div>
+                      <div>* No Deviation (stay on topic)</div>
+                      <div>* Challenges allowed for hesitation, repetition, deviation</div>
+                      <div>* Scoring – points for time, correct challenges, surviving wrong ones</div>
+                      <div>* Judges – final decision, ensure fairness</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 11 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">WEB DESIGN </h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div>* Team Members: 1 -3Members</div>
+                    <div>* No Pre-Built Templates</div>
+                  <div>* Image source : Freepik or any other websites</div>
+                  <div>* Time : 30 or 45 mins</div>
+                  <div>* Technology requirements:HTML ,CSS, JS, Bootstrap & React</div>
+                  <div>* Topic is given on spot</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 12 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">DECODE MY FOOD </h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+                        <div>* Identify food through puzzles, pics & clues.</div>
+                        <div>* Solo / Team of 2.</div>
+                        <div>*  Emojis – Images – Ingredients.</div>
+                        <div>* Time limit for each round.</div>
+                        <div>* No mobiles allowed.</div>
+                        <div>* Judges’ decision final</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+            <!-- Event 13 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">CODE TRACKING</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+                        <div>* Solo / Team of 2.</div>
+                        <div>* Participants must trace & debug given codes.</div>
+                        <div>* Multiple rounds with increasing difficulty..</div>
+                        <div>* Time limit for each round.</div>
+                        <div>* No external devices .</div>
+                        <div>* Judges’ decision will be final</div>
+                    </p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+            <!-- Event 16 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">ERROR SIMULATOR</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+                        <div> * A partially incorrect MATLAB code will be given .</div>
+                        <div> * Participants must debug the errors  and run the code successfully.</div>
+                        <div> * Time limit: 40–50 minutes.</div>
+                        <div> * Each participant/team must explain the errors identified and the corrections made and   Plagiarism  is not allowed..</div>
+                        <div> * Marks will be given based on: Number of errors successfully corrected, correctness of final output image, efficiency and clarity of debugging approach, and completion within time.</div>
+                        <div> * Judges’ decision will be final</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+            <!-- Event 17 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">CAD MODELLING</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">
+                        <div>* Maximum 1 participant per team </div>
+                    <div>* PDF drawing will be given at the time of competition.</div>
+                    <div>*  Points are noted for drafting, detailing, labelling and colouring</div>
+                <div>* The final result will be judged on the basis of completeness and optimum time.</div>
+            <div>* Top one team will be awarded with prize and merit certificate.</div></p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+            <!-- Event 4 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">HEAD UP</h>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div></div>
+                    <div>* One player holds the phone on thier forehead(word facing out ) </div>
+                <div>* Other players give clues to help them guess the word.</div>
+            <div>* Tilt phone down if guessed correctly, up to pass.</div>
+        <div>* Keep going until the timer runs out. </div>
+    <div>* Score = number of correct guesses </div>
+    <div>* No Registration, No Cetificate but it's fully fun activities</div>
+</p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">FUN ACTIVITY</span>
+                </div>
+            </div>
+            <!-- Event 18 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">CONNECTION</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div>* only one person can participate</div>
+                    <div>* Questions given on the spot</div>
+                    <div>*Judges decision will be final </div>
+                </p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">TECH</span>
+                </div>
+            </div>
+
+            <!-- Event 14 -->
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">WHO AM I</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description"><div>* yes (or)no questions related to EEE</div>
+                        <div>* Questions give on the spot</div>
+                    <div>*Judges decision will be final </div>
+                    </p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                </div>
+                <div class="event-footer">
+                    <span class="event-category">NON-TECH</span>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+    
+                <!-- contact section-->
+                  <section class="contact" id="contact"></section>
+            <div class="event-card">
+                <div class="event-header">
+                    <h3 class="event-title">SYMPOSIUM COORDINATOR CONTACT</h3>
+                </div>
+                <div class="event-body">
+                    <p class="event-description">EVENT COORDINATORS:</p>
+                    <div class="event-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>
+                            
+                            <div>S.GUNASEKARAN [PH:6369866322]</div>
+                            <div>V.NANDHA GOPALAN [PH:7708542584]</div>
+                            <div>V.SARANRAJ [PH:6385892332]</div>
+                            <div>M.VETRIVEL [PH:7339172017]</div>
+                            <div>P.JEEVA [PH:6374787635]</div>
+                            <div>G.MAHILAN[PH:8248932861]</div>
+                        </span>
+                    </div>
+                </div>
+                <div class="event-footer">
+                </div>
+            </div>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.querySelector('.preloader');
+            preloader.classList.add('hidden');
+        });
+        
+        // Particle Animation
+        function createParticles(count) {
+            const particlesContainer = document.querySelector('.particles');
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 5 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles(50);
+        
+        // Header Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            const isActive = navLinks.classList.contains('active');
+            menuToggle.querySelector('i').classList.toggle('fa-bars', !isActive);
+            menuToggle.querySelector('i').classList.toggle('fa-times', isActive);
+            menuToggle.setAttribute('aria-label', isActive ? 'Close navigation menu' : 'Open navigation menu');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                    menuToggle.querySelector('i').classList.remove('fa-times');
+                    menuToggle.querySelector('i').classList.add('fa-bars');
+                    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+                }
+            });
+        });
+        
+        // Event registration
+        document.querySelectorAll('.event-register').forEach(button => {
+            button.addEventListener('click', function() {
+                const eventTitle = this.closest('.event-card').querySelector('.event-title').textContent;
+                const eventTime = this.closest('.event-card').querySelector('.event-time').textContent;
+                
+                // Create a simple notification
+                const notification = document.createElement('div');
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.backgroundColor = 'var(--primary-color)';
+                notification.style.color = 'white';
+                notification.style.padding = '15px 25px';
+                notification.style.borderRadius = '5px';
+                notification.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+                notification.style.zIndex = '1001';
+                notification.style.animation = 'fadeInUp 0.5s ease';
+                notification.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <i class="fas fa-check-circle" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                        <div>
+                            <strong>Registration Successful!</strong><br>
+                            <small>You've registered for: ${eventTitle} at ${eventTime}</small>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 5 seconds
+                setTimeout(() => {
+                    notification.style.animation = 'fadeOut 0.5s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 5000);
+            });
+        });
+    </script>
+</body>
+</html>
